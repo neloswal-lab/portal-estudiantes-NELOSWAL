@@ -490,6 +490,18 @@
       let lista = alumnosData.map(d => obtenerDatosAlumno(d));
       if (filtroGrado) lista = lista.filter(e => e.grado === filtroGrado);
 
+      const contarGeneros = (arr) => {
+        let masc = 0;
+        let fem = 0;
+        arr.forEach(e => {
+          if (e.genero === 'MASCULINO') masc++;
+          else if (e.genero === 'FEMENINO') fem++;
+        });
+        return { masc, fem };
+      };
+
+      const totalGen = contarGeneros(lista);
+
       const grupos = {};
       lista.forEach(e => {
         if (!grupos[e.grado]) grupos[e.grado] = [];
@@ -498,10 +510,11 @@
 
       const gradosOrdenados = Object.keys(grupos).sort(ordenarGrados);
       const esResponsables = (tipo === 'responsables');
-      msg.textContent = `${esResponsables ? 'LISTADO 2 (CON RESPONSABLE Y DUI)' : 'LISTADO 1 (NIE Y NOMBRE)'} — TOTAL: ${lista.length} ESTUDIANTE(S) EN ${gradosOrdenados.length} GRADO(S).`;
+      msg.textContent = `${esResponsables ? 'LISTADO 2 (CON RESPONSABLE Y DUI)' : 'LISTADO 1 (NIE Y NOMBRE)'} — TOTAL: ${lista.length} ESTUDIANTE(S) (${totalGen.masc} MASCULINOS, ${totalGen.fem} FEMENINOS) EN ${gradosOrdenados.length} GRADO(S).`;
 
       gradosOrdenados.forEach(grado => {
         const alumnosGrado = grupos[grado].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
+        const genGrado = contarGeneros(alumnosGrado);
         const theadHTML = esResponsables
           ? `<tr><th style="width:14%;">NIE</th><th style="width:36%;">NOMBRE DEL ALUMNO</th><th style="width:34%;">NOMBRE DEL RESPONSABLE</th><th style="width:16%;">DUI DEL RESPONSABLE</th></tr>`
           : `<tr><th style="width:22%;">NIE</th><th style="width:78%;">NOMBRE DEL ALUMNO</th></tr>`;
@@ -512,7 +525,7 @@
 
         cont.insertAdjacentHTML('beforeend', `
           <div class="listado-bloque">
-            <h4 class="listado-grado-titulo">${escapeHTML(grado)} — ${alumnosGrado.length} ESTUDIANTE(S)</h4>
+            <h4 class="listado-grado-titulo">${escapeHTML(grado)} — ${alumnosGrado.length} ESTUDIANTE(S) (${genGrado.masc} MASCULINOS, ${genGrado.fem} FEMENINOS)</h4>
             <div class="ficha-table-wrap">
               <table class="listado-table">
                 <thead>${theadHTML}</thead>
