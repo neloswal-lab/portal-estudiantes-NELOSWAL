@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ES">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PORTAL 2027 - C.E. CANTÓN SAN JOSÉ CORTEZ</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    @page { size: letter landscape; margin: 5mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #3f4652;
+      margin: 0;
+      padding: 16px;
+      text-transform: uppercase;
+      color: #111;
+    }
+    .hidden { display: none !important; }
+
+    .auth-wrap {
+      max-width: 430px;
+      margin: 48px auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      text-align: center;
+    }
+    .auth-logo { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 10px; display: block; }
+    .auth-wrap h2 { margin: 0 0 6px; color: #0d47a1; font-size: 1.2rem; }
+    .auth-wrap p { margin: 0 0 18px; color: #555; font-size: 0.85rem; }
+    .auth-wrap input {
+      width: 100%; padding: 12px; border: 1px solid #bbb; border-radius: 6px;
+      font-size: 1rem; margin-bottom: 12px; text-align: center; letter-spacing: 2px;
+    }
+    .error-msg { color: #c62828; font-weight: bold; font-size: 0.85rem; margin-top: 8px; min-height: 18px; }
+
+    .app-wrap { max-width: 1080px; margin: 0 auto; }
+    .topbar {
+      background: #0d47a1; color: #fff; padding: 14px 18px; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 260px; }
+    .topbar-left img { width: 42px; height: 42px; object-fit: contain; background: #fff; border-radius: 6px; padding: 2px; flex-shrink: 0; }
+    .topbar h3 { margin: 0; font-size: 0.98rem; line-height: 1.25; }
+    .topbar small { opacity: 0.92; font-size: 0.76rem; display: block; }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .menu-card {
+      background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+      border-top: 5px solid #0d47a1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .menu-card.buscar { border-top-color: #00695c; }
+    .menu-card h4 { margin: 0 0 6px; font-size: 1.1rem; color: #0d47a1; }
+    .menu-card.buscar h4 { color: #00695c; }
+    .menu-card p { margin: 0; color: #444; font-size: 0.86rem; line-height: 1.4; }
+
+    .panel { background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+    .panel h3 { margin: 0 0 12px; color: #0d47a1; font-size: 1rem; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .controls:last-of-type { margin-bottom: 0; }
+    .controls input[type="text"], .controls input[type="number"], .controls input[type="search"] {
+      padding: 10px 12px; border: 1px solid #bbb; border-radius: 5px; text-transform: uppercase; font-size: 0.9rem;
+      min-width: 0;
+    }
+    button {
+      padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;
+      font-weight: bold; background: #0d47a1; color: #fff; text-transform: uppercase; font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    button:hover { background: #1565c0; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-teal { background: #00695c; }
+    .btn-teal:hover { background: #004d40; }
+    .btn-print { background: #2e7d32; }
+    .btn-print:hover { background: #1b5e20; }
+    .btn-pdf { background: #b71c1c; }
+    .btn-pdf:hover { background: #8e0000; }
+    .btn-light { background: #eceff1; color: #222; }
+    .btn-light:hover { background: #cfd8dc; }
+    .status-bar { margin-top: 10px; font-weight: bold; color: #0d47a1; font-size: 0.86rem; word-break: break-word; }
+
+    .search-results { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .result-item {
+      border: 1px solid #cfd8dc; border-radius: 6px; padding: 12px; cursor: pointer; background: #fafafa;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .result-item:hover { border-color: #00695c; background: #e0f2f1; }
+
+    .ficha-card { margin-top: 16px; border: 2px solid #0d47a1; border-radius: 10px; padding: 18px; background: #fff; }
+    .ficha-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #0d47a1; padding-bottom: 10px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+    }
+    .ficha-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ficha-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr) 160px; gap: 18px; align-items: start; }
+    .ficha-foto { width: 180px; height: 220px; object-fit: cover; border: 2px solid #455a64; border-radius: 8px; background: #eceff1; display: block; }
+    .ficha-qr-box { border: 1px solid #90a4ae; border-radius: 8px; padding: 10px; text-align: center; background: #fafafa; }
+    .ficha-qr-box img, .ficha-qr-box canvas { width: 132px !important; height: 132px !important; display: block; margin: 0 auto 6px; }
+    .ficha-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ficha-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 360px; }
+    .ficha-table th, .ficha-table td { border: 1px solid #cfd8dc; padding: 7px 10px; text-align: left; vertical-align: top; word-break: break-word; }
+    .ficha-table th { background: #e3f2fd; color: #0d47a1; width: 34%; }
+
+    .hojas { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; overflow-x: auto; padding-bottom: 8px; }
+    .page-sheet {
+      width: 279.4mm; height: 215.9mm; background: #fff; padding: 10mm 14mm; flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(3, 54mm); grid-template-rows: repeat(2, 85.6mm);
+      gap: 12mm 24mm; justify-content: center; align-content: center;
+    }
+    .carnet {
+      width: 54mm; height: 85.6mm; border: 0.35mm dashed #444; border-radius: 3mm; padding: 2.2mm;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; background: #fff;
+    }
+    .carnet-header {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 1.5mm;
+      border-bottom: 0.4mm solid #0d47a1; padding-bottom: 1mm;
+    }
+    .carnet-logo { width: 7.5mm; height: 7.5mm; object-fit: contain; flex-shrink: 0; }
+    .carnet-header h5 { margin: 0; font-size: 5.3pt; color: #0d47a1; line-height: 1.15; text-align: left; }
+    .carnet-foto { width: 21mm; height: 26mm; object-fit: cover; border: 0.3mm solid #888; border-radius: 1.5mm; background: #f2f2f2; margin-top: 1mm; }
+    .carnet-info { width: 100%; font-size: 5.6pt; line-height: 1.28; color: #111; text-align: left; word-break: break-word; }
+    .carnet-qr-box { width: 100%; display: flex; flex-direction: column; align-items: center; border-top: 0.25mm solid #ddd; padding-top: 1mm; }
+    .qr-container { width: 20mm; height: 20mm; border: 0.25mm solid #333; display: flex; align-items: center; justify-content: center; background: #fff; padding: 0.6mm; }
+    .qr-container img, .qr-container canvas { width: 100% !important; height: 100% !important; display: block; }
+    .qr-label { font-size: 4.8pt; color: #444; font-weight: bold; margin-top: 0.5mm; }
+
+    /* TABLETS */
+    @media (max-width: 960px) {
+      .ficha-grid { grid-template-columns: 160px minmax(0, 1fr); }
+      .ficha-qr-box { grid-column: 1 / -1; justify-self: center; width: 200px; }
+      .ficha-foto { width: 160px; height: 200px; }
+    }
+
+    /* TELÉFONOS */
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .auth-wrap { margin: 24px auto; padding: 20px; }
+      .topbar { padding: 12px; }
+      .topbar .controls { width: 100%; }
+      .topbar .controls button { flex: 1; }
+      .panel { padding: 14px; }
+      .controls > * { flex: 1 1 100%; }
+      .controls input[type="number"] { width: 100% !important; }
+      .search-results { grid-template-columns: 1fr; }
+      .ficha-card { padding: 14px; }
+      .ficha-grid { grid-template-columns: 1fr; justify-items: center; }
+      .ficha-foto { width: 170px; height: 210px; }
+      .ficha-actions { width: 100%; }
+      .ficha-actions button { flex: 1; }
+      .hojas { align-items: flex-start; }
+    }
+
+    @media print {
+      @page { size: letter landscape; margin: 5mm; }
+      html, body { width: 100%; height: auto; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      .auth-wrap, .topbar, .menu-grid, #panelDatos, #vistaMenu,
+      #vistaBuscar .panel, #vistaCarnets .panel, .no-print { display: none !important; }
+      .app-wrap, #vistaCarnets, .hojas, .panel, .ficha-card {
+        display: block !important; width: 100% !important; max-width: none !important;
+        margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; overflow: visible !important;
+      }
+      .page-sheet {
+        width: 268mm !important; height: 204mm !important; padding: 6mm 10mm !important; gap: 9mm 18mm !important;
+        margin: 0 auto !important; box-sizing: border-box !important; overflow: hidden !important;
+        page-break-inside: avoid !important; break-inside: avoid !important; page-break-after: always !important; break-after: page !important;
+      }
+      .page-sheet:last-child { page-break-after: auto !important; break-after: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-wrap" id="pantallaLogin">
+    <img class="auth-logo" src="LOGUITO (1).png" alt="LOGO" onerror="this.style.display='none'">
+    <h2>ACCESO RESTRINGIDO 2027</h2>
+    <p>C.E. CANTÓN SAN JOSÉ CORTEZ<br>INGRESE LA CONTRASEÑA PARA CONTINUAR</p>
+    <form onsubmit="validarAcceso(event)">
+      <input type="password" id="claveInput" placeholder="CONTRASEÑA" autocomplete="off" required>
+      <button type="submit" style="width:100%;">ENTRAR AL SISTEMA</button>
+    </form>
+    <div class="error-msg" id="errorClave"></div>
+  </div>
+
+  <div class="app-wrap hidden" id="appSistema">
+    <div class="topbar">
+      <div class="topbar-left">
+        <img src="LOGUITO (1).png" alt="LOGO" onerror="this.style.display='none'">
+        <div>
+          <h3>PORTAL ESCOLAR 2027 — C.E. CANTÓN SAN JOSÉ CORTEZ</h3>
+          <small id="estadoBase">BASE DE DATOS: SIN CARGAR</small>
+        </div>
+      </div>
+      <div class="controls" style="margin:0;">
+        <button class="btn-light" onclick="irMenu()">MENÚ</button>
+        <button class="btn-light" onclick="cerrarSesion()">SALIR</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panelDatos">
+      <h3>BASE DE DATOS 2027 (GOOGLE SHEETS)</h3>
+      <div class="controls">
+        <button class="btn-teal" id="btnActualizarNube" onclick="cargarBaseDesdeNube()">ACTUALIZAR BASE (NUBE)</button>
+      </div>
+      <div class="status-bar" id="msgGlobal">CONECTANDO CON BASE DE DATOS 2027...</div>
+    </div>
+
+    <div id="vistaMenu" class="menu-grid">
+      <div class="menu-card">
+        <div>
+          <h4>1. IMPRIMIR CARNÉS</h4>
+          <p>CARNÉS VERTICALES 54 × 85.6 MM (6 POR HOJA CARTA) CON FOTO, LOGO Y QR.</p>
+        </div>
+        <button onclick="irVista('carnets')">ABRIR IMPRIMIR CARNÉS</button>
+      </div>
+      <div class="menu-card buscar">
+        <div>
+          <h4>2. BUSCAR ESTUDIANTE</h4>
+          <p>BÚSQUEDA POR NIE O NOMBRE CON FOTO, QR DE FICHA PDF Y FICHA COMPLETA.</p>
+        </div>
+        <button class="btn-teal" onclick="irVista('buscar')">ABRIR BUSCAR ESTUDIANTE</button>
+      </div>
+    </div>
+
+    <div id="vistaBuscar" class="hidden">
+      <div class="panel">
+        <h3>BUSCADOR DE ESTUDIANTES</h3>
+        <div class="controls">
+          <input type="search" id="inputBusqueda" placeholder="ESCRIBA NIE O NOMBRE..." style="flex:1;min-width:220px;" oninput="ejecutarBusqueda()">
+          <button class="btn-teal" onclick="ejecutarBusqueda()">BUSCAR</button>
+          <button class="btn-light" onclick="limpiarBusqueda()">LIMPIAR</button>
+          <button class="btn-light" onclick="irMenu()">VOLVER AL MENÚ</button>
+        </div>
+        <div class="status-bar" id="msgBuscar"></div>
+        <div class="search-results" id="resultadosBusqueda"></div>
+        <div id="fichaDetalle"></div>
+      </div>
+    </div>
+
+    <div id="vistaCarnets" class="hidden">
+      <div class="panel">
+        <h3>IMPRIMIR CARNÉS 2027 (54 × 85.6 MM)</h3>
+        <div class="controls">
+          <input type="text" id="filtroNie" placeholder="FILTRAR POR NIE (OPCIONAL)">
+          <input type="number" id="limite" placeholder="MÁX. CARNÉS" style="width:150px;">
+          <button onclick="renderizarCarnets()">GENERAR CARNÉS</button>
+          <button class="btn-light" onclick="irMenu()">VOLVER AL MENÚ</button>
+        </div>
+        <div class="controls">
+          <button class="btn-pdf" id="btnPdfCarnets" style="flex:1;" onclick="descargarCarnetsPDF()">DESCARGAR PDF</button>
+          <button class="btn-print" style="flex:1;" onclick="window.print()">IMPRIMIR</button>
+        </div>
+        <div class="status-bar" id="msgCarnets"></div>
+      </div>
+      <div class="hojas" id="contenedorHojas"></div>
+    </div>
+  </div>
+
+  <script>
+    const CLAVE_ACCESO = '2027';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwgrKh_EpBCQmONaIx-rd90K3cx5AIsiUuiTLnNBZwuJvB_EUf8KPCzbHvAD6CIfMty/exec';
+    const LOGO_URL = 'LOGUITO (1).png';
+
+    let headersCSV = [];
+    let alumnosData = [];
+    let alumnoSeleccionadoIdx = -1;
+
+    const mayus = (v) => (v || '').toString().toUpperCase().trim();
+    const normalizar = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const escapeHTML = (v) => (v || '').toString().replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+
+    function normalizarGenero(val) {
+      const g = normalizar(val).toUpperCase();
+      if (['M', 'MASC', 'MASCULINO', 'HOMBRE'].includes(g)) return 'MASCULINO';
+      if (['F', 'FEM', 'FEMENINO', 'MUJER'].includes(g)) return 'FEMENINO';
+      return g;
+    }
+
+    function validarAcceso(e) {
+      e.preventDefault();
+      const clave = document.getElementById('claveInput').value.replace(/\s+/g, '');
+      const err = document.getElementById('errorClave');
+      if (clave === CLAVE_ACCESO) {
+        sessionStorage.setItem('portal2027_auth', 'OK');
+        err.textContent = '';
+        document.getElementById('pantallaLogin').classList.add('hidden');
+        document.getElementById('appSistema').classList.remove('hidden');
+        irMenu();
+        cargarBaseDesdeNube();
+      } else {
+        err.textContent = 'CONTRASEÑA INCORRECTA.';
+      }
+    }
+
+    function cerrarSesion() {
+      sessionStorage.removeItem('portal2027_auth');
+      document.getElementById('claveInput').value = '';
+      document.getElementById('appSistema').classList.add('hidden');
+      document.getElementById('pantallaLogin').classList.remove('hidden');
+    }
+
+    function irMenu() {
+      document.getElementById('vistaMenu').classList.remove('hidden');
+      document.getElementById('vistaBuscar').classList.add('hidden');
+      document.getElementById('vistaCarnets').classList.add('hidden');
+    }
+
+    function irVista(vista) {
+      document.getElementById('vistaMenu').classList.add('hidden');
+      document.getElementById('vistaBuscar').classList.toggle('hidden', vista !== 'buscar');
+      document.getElementById('vistaCarnets').classList.toggle('hidden', vista !== 'carnets');
+      if (vista === 'buscar') ejecutarBusqueda();
+    }
+
+    async function cargarBaseDesdeNube() {
+      const msg = document.getElementById('msgGlobal');
+      const btn = document.getElementById('btnActualizarNube');
+      btn.disabled = true;
+      msg.textContent = 'SINCRONIZANDO BASE DE DATOS 2027...';
+      try {
+        const url = `${APPS_SCRIPT_URL}?accion=padron&clave=${encodeURIComponent(CLAVE_ACCESO)}&_=${Date.now()}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || 'Respuesta inválida');
+        headersCSV = data.headers || [];
+        alumnosData = data.registros || [];
+        alumnoSeleccionadoIdx = -1;
+        document.getElementById('estadoBase').textContent = `BASE DE DATOS: ${alumnosData.length} ESTUDIANTES (NUBE)`;
+        msg.textContent = `SINCRONIZADO: ${alumnosData.length} REGISTROS Y ${headersCSV.length} COLUMNAS.`;
+        if (!document.getElementById('vistaBuscar').classList.contains('hidden')) ejecutarBusqueda();
+      } catch (err) {
+        msg.textContent = `ERROR AL SINCRONIZAR: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function buscarCampo(obj, exactos, pistas) {
+      for (const k of exactos) { if (obj[k]) return obj[k]; }
+      const hit = Object.entries(obj).find(([k, v]) => pistas.some(p => normalizar(k).includes(p)) && v);
+      return hit ? hit[1] : '';
+    }
+
+    function extraerIdDrive(url) {
+      const m = (url || '').match(/[-\w]{25,}/);
+      return m ? m[0] : '';
+    }
+
+    function normalizarUrlDrive(rawUrl) {
+      const limpio = String(rawUrl || '').trim();
+      if (!limpio) return '';
+      const id = extraerIdDrive(limpio);
+      if (!id) return limpio;
+      const matchCase = limpio.match(/[A-Za-z0-9_-]{25,}/);
+      const exactId = matchCase ? matchCase[0] : id;
+      return `https://drive.google.com/file/d/${exactId}/view?usp=drivesdk`;
+    }
+
+    function manejarErrorFoto(img) {
+      const id = img.dataset.driveId;
+      if (id && img.dataset.stage !== '1') {
+        img.dataset.stage = '1';
+        img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w400`;
+      } else {
+        img.onerror = null;
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="200"><rect width="100%" height="100%" fill="#eceff1"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#607d8b" font-family="Arial" font-size="16">SIN FOTO</text></svg>');
+      }
+    }
+
+    function obtenerDatosAlumno(d) {
+      const nie = mayus(buscarCampo(d, ['1.1 NIE', 'NIE'], ['nie'])) || 'N/A';
+      const nombre = mayus(buscarCampo(d, ['1.3 NOMBRE ESTUDIANTE', 'NOMBRE'], ['nombre estudiante', 'estudiante', 'nombre'])) || 'N/A';
+      const genero = normalizarGenero(buscarCampo(d, ['1.5 GÉNERO', '1.5 GENERO', 'GÉNERO'], ['genero', 'sexo'])) || 'N/A';
+      const grado = mayus(buscarCampo(d, ['1.12 GRADO 2027', 'GRADO 2027'], ['grado 2027', '2027'])) || 'N/A';
+      const dui = mayus(buscarCampo(d, ['6.9 DUI RESPONSABLE', 'DUI RESPONSABLE', 'DUI'], ['dui'])) || 'N/A';
+      const rawFoto = buscarCampo(d, ['URL FOTO', 'FOTO', 'URL_FOTO'], ['url foto', 'foto', 'drive']);
+      const driveId = extraerIdDrive(rawFoto);
+      const fotoSrc = driveId ? `https://lh3.googleusercontent.com/d/${driveId}` : '';
+      const rawFicha = buscarCampo(d, ['URL FICHA PDF', 'URL_FICHA_PDF', 'FICHA PDF'], ['ficha pdf', 'url ficha']);
+      const urlFicha = normalizarUrlDrive(rawFicha);
+      return { nie, nombre, genero, grado, dui, driveId, fotoSrc, urlFicha };
+    }
+
+    function pintarQR(container, textoQR, fallbackLabel, px = 220) {
+      if (!container) return;
+      container.innerHTML = '';
+      const payload = String(textoQR || '').trim();
+      if (!payload) {
+        container.innerHTML = `<small style="color:#607d8b;font-weight:bold;">${escapeHTML(fallbackLabel || 'SIN QR')}</small>`;
+        return;
+      }
+
+      if (typeof QRCode !== 'undefined') {
+        try {
+          const temp = document.createElement('div');
+          new QRCode(temp, { text: payload, width: px, height: px, correctLevel: QRCode.CorrectLevel.M });
+          const canvas = temp.querySelector('canvas');
+          const img = temp.querySelector('img');
+          const out = document.createElement('img');
+          out.alt = 'QR';
+          out.src = (canvas && canvas.width > 0) ? canvas.toDataURL('image/png') : (img ? img.getAttribute('src') : '');
+          if (out.src) {
+            container.appendChild(out);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      const fallbackImg = document.createElement('img');
+      fallbackImg.alt = 'QR';
+      fallbackImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=${px}x${px}&data=${encodeURIComponent(payload)}`;
+      fallbackImg.onerror = () => {
+        container.innerHTML = `<small style="color:#b71c1c;font-weight:bold;word-break:break-all;">${escapeHTML(fallbackLabel || payload)}</small>`;
+      };
+      container.appendChild(fallbackImg);
+    }
+
+    function limpiarBusqueda() {
+      alumnoSeleccionadoIdx = -1;
+      document.getElementById('inputBusqueda').value = '';
+      document.getElementById('resultadosBusqueda').classList.remove('hidden');
+      document.getElementById('resultadosBusqueda').innerHTML = '';
+      document.getElementById('fichaDetalle').innerHTML = '';
+      document.getElementById('msgBuscar').textContent = '';
+    }
+
+    function volverAListaResultados() {
+      alumnoSeleccionadoIdx = -1;
+      document.getElementById('fichaDetalle').innerHTML = '';
+      document.getElementById('resultadosBusqueda').classList.remove('hidden');
+      ejecutarBusqueda();
+    }
+
+    function ejecutarBusqueda() {
+      const msg = document.getElementById('msgBuscar');
+      const contRes = document.getElementById('resultadosBusqueda');
+      const contFicha = document.getElementById('fichaDetalle');
+      contRes.innerHTML = '';
+
+      if (!alumnosData.length) {
+        msg.textContent = 'BASE SIN DATOS. PULSE ACTUALIZAR BASE (NUBE).';
+        contFicha.innerHTML = '';
+        return;
+      }
+
+      const q = normalizar(document.getElementById('inputBusqueda').value).trim();
+      const matches = alumnosData
+        .map((d, idx) => ({ d, idx, info: obtenerDatosAlumno(d) }))
+        .filter(({ info }) => !q || normalizar(info.nie).includes(q) || normalizar(info.nombre).includes(q));
+
+      msg.textContent = `COINCIDENCIAS: ${matches.length}`;
+
+      if (!matches.length) {
+        contRes.classList.add('hidden');
+        contFicha.innerHTML = '';
+        return;
+      }
+
+      if (matches.length === 1) {
+        mostrarFicha(matches[0].idx, true);
+        return;
+      }
+
+      if (alumnoSeleccionadoIdx >= 0) {
+        contRes.classList.add('hidden');
+        return;
+      }
+
+      contRes.classList.remove('hidden');
+      matches.slice(0, 30).forEach(({ idx, info }) => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        div.innerHTML = `<strong>${escapeHTML(info.nombre)}</strong><br><small>NIE: ${escapeHTML(info.nie)} | ${escapeHTML(info.grado)}</small>`;
+        div.onclick = () => mostrarFicha(idx, false);
+        contRes.appendChild(div);
+      });
+    }
+
+    function mostrarFicha(idx, esUnico = false) {
+      alumnoSeleccionadoIdx = idx;
+      const d = alumnosData[idx];
+      if (!d) return;
+      const info = obtenerDatosAlumno(d);
+      const contRes = document.getElementById('resultadosBusqueda');
+      contRes.classList.add('hidden');
+      contRes.innerHTML = '';
+
+      const filas = headersCSV.map(h => `<tr><th>${escapeHTML(mayus(h))}</th><td>${escapeHTML(mayus(d[h] || '—'))}</td></tr>`).join('');
+      document.getElementById('fichaDetalle').innerHTML = `
+        <div class="ficha-card">
+          <div class="ficha-header">
+            <div>
+              <h3 style="margin:0;color:#0d47a1;">FICHA COMPLETA DEL ESTUDIANTE</h3>
+              <small>NIE: <b>${escapeHTML(info.nie)}</b> | GÉNERO: <b>${escapeHTML(info.genero)}</b> | GRADO 2027: <b>${escapeHTML(info.grado)}</b></small>
+            </div>
+            <div class="ficha-actions no-print">
+              ${esUnico ? '' : '<button class="btn-light" onclick="volverAListaResultados()">CAMBIAR ESTUDIANTE</button>'}
+              <button class="btn-print" onclick="window.print()">IMPRIMIR FICHA</button>
+            </div>
+          </div>
+          <div class="ficha-grid">
+            <div><img class="ficha-foto" src="${escapeHTML(info.fotoSrc)}" data-drive-id="${escapeHTML(info.driveId)}" onerror="manejarErrorFoto(this)" alt="FOTO"></div>
+            <div class="ficha-table-wrap"><table class="ficha-table"><tbody>${filas}</tbody></table></div>
+            <div class="ficha-qr-box">
+              <div id="fichaQrContainer" style="width:132px;height:132px;margin:0 auto 6px;"></div>
+              <small style="font-weight:bold;color:#333;">QR FICHA PDF</small>
+            </div>
+          </div>
+        </div>
+      `;
+      pintarQR(document.getElementById('fichaQrContainer'), info.urlFicha, `NIE:${info.nie}`, 220);
+    }
+
+    async function renderizarCarnets() {
+      const msg = document.getElementById('msgCarnets');
+      const cont = document.getElementById('contenedorHojas');
+      cont.innerHTML = '';
+      if (!alumnosData.length) { msg.textContent = 'BASE SIN DATOS. PULSE ACTUALIZAR BASE (NUBE).'; return; }
+
+      const filtro = mayus(document.getElementById('filtroNie').value);
+      const limite = parseInt(document.getElementById('limite').value, 10);
+      let lista = alumnosData.slice();
+      if (filtro) lista = lista.filter(d => mayus(buscarCampo(d, ['1.1 NIE', 'NIE'], ['nie'])) === filtro);
+      if (!isNaN(limite) && limite > 0) lista = lista.slice(0, limite);
+      if (!lista.length) { msg.textContent = 'SIN COINCIDENCIAS PARA ESE FILTRO.'; return; }
+
+      const items = [];
+      for (let i = 0; i < lista.length; i += 6) {
+        const hoja = document.createElement('div');
+        hoja.className = 'page-sheet';
+        lista.slice(i, i + 6).forEach((d, idx) => {
+          const info = obtenerDatosAlumno(d);
+          const qrId = `qr_${i}_${idx}`;
+          hoja.insertAdjacentHTML('beforeend', `
+            <div class="carnet">
+              <div class="carnet-header">
+                <img class="carnet-logo" src="${LOGO_URL}" alt="LOGO" onerror="this.style.display='none'">
+                <h5>C.E. CANTÓN SAN JOSÉ CORTEZ<br>CARNÉ ESTUDIANTIL 2027</h5>
+              </div>
+              <img class="carnet-foto" src="${escapeHTML(info.fotoSrc)}" data-drive-id="${escapeHTML(info.driveId)}" onerror="manejarErrorFoto(this)" alt="FOTO">
+              <div class="carnet-info">
+                <div><b>NIE:</b> ${escapeHTML(info.nie)}</div>
+                <div><b>NOMBRE:</b> ${escapeHTML(info.nombre)}</div>
+                <div><b>GÉNERO:</b> ${escapeHTML(info.genero)}</div>
+                <div><b>GRADO 2027:</b> ${escapeHTML(info.grado)}</div>
+              </div>
+              <div class="carnet-qr-box">
+                <div class="qr-container" id="${qrId}"></div>
+                <div class="qr-label">VALIDACIÓN / ASISTENCIA</div>
+              </div>
+            </div>
+          `);
+          items.push({ qrId, info });
+        });
+        cont.appendChild(hoja);
+      }
+
+      items.forEach(({ qrId, info }) => {
+        const payloadCarnet = `NIE:${info.nie}|NOM:${info.nombre.slice(0,30)}|GEN:${info.genero}|GRD:${info.grado}|DUI:${info.dui}`;
+        pintarQR(document.getElementById(qrId), payloadCarnet, `NIE:${info.nie}`, 220);
+      });
+      msg.textContent = `LISTO: ${lista.length} CARNÉ(S) GENERADOS.`;
+    }
+
+    async function descargarCarnetsPDF() {
+      const msg = document.getElementById('msgCarnets');
+      const btn = document.getElementById('btnPdfCarnets');
+      const hojas = Array.from(document.querySelectorAll('#contenedorHojas .page-sheet'));
+      if (!hojas.length) { msg.textContent = 'GENERE PRIMERO LOS CARNÉS.'; return; }
+      btn.disabled = true;
+      try {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
+        for (let i = 0; i < hojas.length; i++) {
+          const canvas = await html2canvas(hojas[i], { scale: 2, useCORS: true, allowTaint: false, backgroundColor: '#ffffff' });
+          if (i > 0) pdf.addPage('letter', 'landscape');
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 279.4, 215.9);
+        }
+        pdf.save(`CARNETS_2027_${new Date().toISOString().slice(0, 10)}.pdf`);
+        msg.textContent = `PDF DESCARGADO (${hojas.length} HOJA(S)).`;
+      } catch (_) {
+        window.print();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    if (sessionStorage.getItem('portal2027_auth') === 'OK') {
+      document.getElementById('pantallaLogin').classList.add('hidden');
+      document.getElementById('appSistema').classList.remove('hidden');
+      irMenu();
+      cargarBaseDesdeNube();
+    }
+  </script>
+</body>
+</html>
