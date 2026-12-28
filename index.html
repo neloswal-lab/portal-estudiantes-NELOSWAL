@@ -48,26 +48,35 @@
     .topbar h3 { margin: 0; font-size: 0.98rem; line-height: 1.25; }
     .topbar small { opacity: 0.92; font-size: 0.76rem; display: block; }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 18px; }
     .menu-card {
       background: #fff; border-radius: 10px; padding: 22px; box-shadow: 0 6px 18px rgba(0,0,0,0.16);
       border-top: 5px solid #0d47a1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
     .menu-card.buscar { border-top-color: #00695c; }
     .menu-card.listados { border-top-color: #6a1b9a; }
+    .menu-card.constancias { border-top-color: #ef6c00; }
+    .menu-card.familias { border-top-color: #0277bd; }
     .menu-card h4 { margin: 0 0 6px; font-size: 1.1rem; color: #0d47a1; }
     .menu-card.buscar h4 { color: #00695c; }
     .menu-card.listados h4 { color: #6a1b9a; }
+    .menu-card.constancias h4 { color: #ef6c00; }
+    .menu-card.familias h4 { color: #0277bd; }
     .menu-card p { margin: 0; color: #444; font-size: 0.86rem; line-height: 1.4; }
 
     .panel { background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
     .panel h3 { margin: 0 0 12px; color: #0d47a1; font-size: 1rem; }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
     .controls:last-of-type { margin-bottom: 0; }
-    .controls input[type="text"], .controls input[type="number"], .controls input[type="search"], .controls select {
+    .controls input[type="text"], .controls input[type="number"], .controls input[type="search"], .controls input[type="date"], .controls input[type="time"], .controls select {
       padding: 10px 12px; border: 1px solid #bbb; border-radius: 5px; text-transform: uppercase; font-size: 0.9rem;
       min-width: 0; background: #fff;
     }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: bold; color: #333; }
+    .form-grid select { padding: 9px 11px; border: 1px solid #bbb; border-radius: 5px; text-transform: uppercase; font-size: 0.88rem; background: #fff; }
+    .check-inline { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: bold; color: #0d47a1; cursor: pointer; }
+    .check-inline input { width: auto; margin: 0; }
     button {
       padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;
       font-weight: bold; background: #0d47a1; color: #fff; text-transform: uppercase; font-size: 0.84rem;
@@ -79,6 +88,10 @@
     .btn-teal:hover { background: #004d40; }
     .btn-purple { background: #6a1b9a; }
     .btn-purple:hover { background: #4a148c; }
+    .btn-orange { background: #ef6c00; }
+    .btn-orange:hover { background: #e65100; }
+    .btn-sky { background: #0277bd; }
+    .btn-sky:hover { background: #01579b; }
     .btn-print { background: #2e7d32; }
     .btn-print:hover { background: #1b5e20; }
     .btn-pdf { background: #b71c1c; }
@@ -93,6 +106,11 @@
       transition: border-color 0.15s, background 0.15s;
     }
     .result-item:hover { border-color: #00695c; background: #e0f2f1; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .kpi-card { border: 1px solid #b3e5fc; background: #e1f5fe; border-radius: 8px; padding: 12px; text-align: center; }
+    .kpi-card strong { display: block; font-size: 1.45rem; color: #01579b; }
+    .kpi-card small { font-weight: bold; color: #0277bd; }
 
     .ficha-card { margin-top: 16px; border: 2px solid #0d47a1; border-radius: 10px; padding: 18px; background: #fff; }
     .ficha-header {
@@ -119,6 +137,55 @@
     .listado-table th { background: #6a1b9a; color: #fff; }
     .listado-table tbody tr:nth-child(even) { background: #fafafa; }
 
+    /* CONSTANCIA CARTA */
+    .constancia-wrap { display: flex; justify-content: flex-start; overflow-x: auto; padding-bottom: 10px; }
+    .constancia-hoja {
+      width: 215.9mm; height: 279.4mm; max-height: 279.4mm; background: #fff; padding: 13mm 17mm;
+      color: #111; text-transform: none; box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0;
+      font-family: "Times New Roman", Georgia, serif; overflow: hidden; margin: 0 auto;
+    }
+    .constancia-encabezado {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      border-bottom: 1.5px solid #111; padding-bottom: 8px; text-align: center;
+    }
+    .constancia-logo { width: 62px; height: 62px; object-fit: contain; flex-shrink: 0; display: block; }
+    .constancia-encabezado h2 { margin: 0; font-size: 12.5pt; letter-spacing: 0.5px; text-transform: uppercase; }
+    .constancia-encabezado p { margin: 3px 0 0; font-size: 9pt; text-transform: uppercase; }
+
+    .constancia-top-meta {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-top: 10px; gap: 12px;
+    }
+    .constancia-left-meta {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    }
+    .constancia-titulo-qr { font-size: 9.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4px; }
+    .constancia-qr-top {
+      width: 68px; height: 68px; border: 1px solid #bbb; border-radius: 4px;
+      padding: 2px; background: #fff; display: flex; align-items: center; justify-content: center;
+    }
+    .constancia-qr-top img, .constancia-qr-top canvas {
+      width: 62px !important; height: 62px !important; display: block;
+    }
+    .constancia-right-meta {
+      text-align: right; font-size: 10.2pt; white-space: nowrap;
+    }
+
+    .constancia-cuerpo { margin-top: 12px; font-size: 11pt; line-height: 1.65; text-align: justify; }
+    .constancia-obs-box { margin-top: 12px; font-size: 10.2pt; }
+    .constancia-firma-bloque {
+      margin-top: 14px; text-align: center; display: flex; flex-direction: column; align-items: center;
+    }
+    .firma-sello-img {
+      max-width: 410px; width: 100%; max-height: 170px; object-fit: contain;
+      mix-blend-mode: multiply; display: block;
+    }
+    .constancia-pie {
+      margin-top: 10px; text-align: center; font-size: 8.6pt; color: #333;
+      border-top: 1px solid #999; padding-top: 6px; flex-shrink: 0;
+    }
+
     .hojas { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; overflow-x: auto; padding-bottom: 8px; }
     .page-sheet {
       width: 279.4mm; height: 215.9mm; background: #fff; padding: 10mm 14mm; flex-shrink: 0;
@@ -142,14 +209,12 @@
     .qr-container img, .qr-container canvas { width: 100% !important; height: 100% !important; display: block; }
     .qr-label { font-size: 4.8pt; color: #444; font-weight: bold; margin-top: 0.5mm; }
 
-    /* TABLETS */
     @media (max-width: 960px) {
       .ficha-grid { grid-template-columns: 160px minmax(0, 1fr); }
       .ficha-qr-box { grid-column: 1 / -1; justify-self: center; width: 200px; }
       .ficha-foto { width: 160px; height: 200px; }
     }
 
-    /* TELÉFONOS */
     @media (max-width: 640px) {
       body { padding: 10px; }
       .auth-wrap { margin: 24px auto; padding: 20px; }
@@ -169,14 +234,16 @@
     }
 
     @media print {
-      @page { size: letter landscape; margin: 5mm; }
-      html, body { width: 100%; height: auto; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      @page { size: letter portrait; margin: 0; }
+      html, body { width: 215.9mm; height: 279.4mm; margin: 0 !important; padding: 0 !important; background: #fff !important; }
       .auth-wrap, .topbar, .menu-grid, #panelDatos, #vistaMenu,
-      #vistaBuscar .panel, #vistaCarnets .panel, #vistaListados .panel, .no-print { display: none !important; }
-      .app-wrap, #vistaCarnets, #vistaListados, .hojas, .panel, .ficha-card, .listado-bloque {
+      #vistaBuscar .panel, #vistaCarnets .panel, #vistaListados .panel, #vistaConstancias .panel, #vistaFamilias .panel, .no-print { display: none !important; }
+      .app-wrap, #vistaCarnets, #vistaListados, #vistaConstancias, #vistaFamilias, .constancia-wrap, .hojas, .panel, .ficha-card, .listado-bloque {
         display: block !important; width: 100% !important; max-width: none !important;
         margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; overflow: visible !important;
       }
+      .constancia-hoja { width: 215.9mm !important; height: 279.4mm !important; max-height: 279.4mm !important; padding: 12mm 16mm !important; box-shadow: none !important; }
+      .firma-sello-img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .listado-bloque { page-break-after: always !important; break-after: page !important; margin-bottom: 10mm !important; }
       .listado-bloque:last-child { page-break-after: auto !important; break-after: auto !important; }
       .page-sheet {
@@ -246,6 +313,20 @@
         </div>
         <button class="btn-purple" onclick="irVista('listados')">ABRIR LISTADOS POR GRADO</button>
       </div>
+      <div class="menu-card constancias">
+        <div>
+          <h4>4. CONSTANCIAS PADRES</h4>
+          <p>CONSTANCIA DE PERMANENCIA CON QR ARRIBA, ENCARGADO/MADRE/PADRE/OTRA PERSONA Y HERMANOS.</p>
+        </div>
+        <button class="btn-orange" onclick="irVista('constancias')">ABRIR CONSTANCIAS</button>
+      </div>
+      <div class="menu-card familias">
+        <div>
+          <h4>5. FAMILIAS</h4>
+          <p>CONTEO DE FAMILIAS PRIORIZANDO NÚCLEO (MADRE/PADRE) Y SEPARANDO RESPONSABLES NO NUCLEARES.</p>
+        </div>
+        <button class="btn-sky" onclick="irVista('familias')">ABRIR FAMILIAS</button>
+      </div>
     </div>
 
     <div id="vistaBuscar" class="hidden">
@@ -299,25 +380,168 @@
       </div>
       <div id="contenedorListados"></div>
     </div>
+
+    <div id="vistaConstancias" class="hidden">
+      <div class="panel">
+        <h3>CONSTANCIA DE PERMANENCIA</h3>
+        <div class="controls">
+          <input type="search" id="buscarConstanciaAlumno" list="listaAlumnosConstancia" placeholder="BUSQUE ESTUDIANTE POR NIE O NOMBRE..." style="flex:1;min-width:240px;" onchange="autocompletarDesdeBase()">
+          <datalist id="listaAlumnosConstancia"></datalist>
+          <button class="btn-teal" onclick="autocompletarDesdeBase()">CARGAR ESTUDIANTE</button>
+          <button class="btn-light" onclick="irMenu()">VOLVER AL MENÚ</button>
+        </div>
+
+        <div class="controls">
+          <label class="check-inline">
+            <input type="checkbox" id="chkOtraPersona" onchange="toggleOtraPersona()">
+            LLEGÓ OTRA PERSONA (NO ES EL RESPONSABLE REGISTRADO)
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>FECHA DE EMISIÓN
+            <input type="date" id="cFechaEmision" value="" oninput="actualizarConstancia()">
+          </label>
+          <label>QUIÉN ASISTE (BASE)
+            <select id="cRolResponsable" onchange="aplicarRolResponsable()">
+              <option value="ENCARGADO" selected>ENCARGADO / RESPONSABLE (6.7)</option>
+              <option value="MADRE">MADRE (6.1)</option>
+              <option value="PADRE">PADRE (6.4)</option>
+              <option value="OTRA">OTRA PERSONA</option>
+            </select>
+          </label>
+          <label>PADRE / MADRE / ENCARGADO (BASE)
+            <input type="text" id="cResponsableBase" readonly style="background:#f5f5f5;" placeholder="SE CARGA AUTOMÁTICO">
+          </label>
+          <label>DUI RESPONSABLE (BASE)
+            <input type="text" id="cDuiBase" readonly style="background:#f5f5f5;" placeholder="SE CARGA AUTOMÁTICO">
+          </label>
+          <label id="wrapOtraNombre" class="hidden">NOMBRE DE OTRA PERSONA
+            <input type="text" id="cOtraNombre" placeholder="NOMBRE COMPLETO DE QUIEN ASISTE" oninput="actualizarConstancia()">
+          </label>
+          <label id="wrapOtraDui" class="hidden">DUI DE OTRA PERSONA
+            <input type="text" id="cOtraDui" placeholder="00000000-0" oninput="actualizarConstancia()">
+          </label>
+          <label>HIJO(A) / ESTUDIANTE(S)
+            <input type="text" id="cHijos" placeholder="SE CARGA AUTOMÁTICO" oninput="actualizarConstancia()">
+          </label>
+          <div id="wrapHermanosConstancia" class="hidden" style="grid-column:1 / -1; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px;">
+            <div style="font-size:0.78rem; font-weight:bold; color:#0d47a1; margin-bottom:6px;">
+              HERMANOS DETECTADOS EN LA BASE (MARQUE LOS QUE APLIQUE):
+            </div>
+            <div id="listaHermanosConstancia" style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.82rem;"></div>
+          </div>
+          <label>FECHA DE ACTIVIDAD
+            <input type="date" id="cFechaActividad" value="" oninput="actualizarConstancia()">
+          </label>
+          <label>HORA INICIO
+            <input type="time" id="cHoraInicio" value="" oninput="actualizarConstancia()">
+          </label>
+          <label>HORA FIN
+            <input type="time" id="cHoraFin" value="" oninput="actualizarConstancia()">
+          </label>
+          <label>OBSERVACIONES
+            <input type="text" id="cObservaciones" value="" placeholder="EN BLANCO" oninput="actualizarConstancia()">
+          </label>
+        </div>
+
+        <div class="controls">
+          <button class="btn-pdf" id="btnPdfConstancia" style="flex:1;" onclick="descargarConstanciaPDF()">DESCARGAR PDF</button>
+          <button class="btn-print" style="flex:1;" onclick="window.print()">IMPRIMIR CONSTANCIA</button>
+        </div>
+        <div class="status-bar" id="msgConstancia"></div>
+      </div>
+
+      <div class="constancia-wrap" id="wrapConstanciaScroll">
+        <div class="constancia-hoja" id="hojaConstancia">
+          <div>
+            <div class="constancia-encabezado">
+              <img class="constancia-logo" src="LOGUITO (1).png" alt="LOGO" onerror="this.style.visibility='hidden'">
+              <div>
+                <h2>Centro Escolar Cantón San José Cortez</h2>
+                <p>Cantón San José Cortez, Ciudad Delgado Código 11767</p>
+              </div>
+            </div>
+
+            <div class="constancia-top-meta">
+              <div class="constancia-left-meta">
+                <span class="constancia-titulo-qr" id="outTituloQr">CONSTANCIA DE PERMANENCIA</span>
+                <div class="constancia-qr-top">
+                  <div id="constanciaQrContainer" style="width:62px;height:62px;"></div>
+                </div>
+              </div>
+              <div class="constancia-right-meta">
+                <span id="outLugarFecha">San José Cortez</span>
+              </div>
+            </div>
+
+            <div class="constancia-cuerpo" id="outCuerpo"></div>
+
+            <div class="constancia-obs-box" id="outObs"></div>
+
+            <div class="constancia-firma-bloque">
+              <img class="firma-sello-img" src="FIRMA Y SELLO.png" data-fallback-idx="0" onerror="manejarErrorFirmaSello(this)" alt="FIRMA Y SELLO">
+            </div>
+          </div>
+
+          <div class="constancia-pie">
+            Centro Escolar Cantón San José Cortez, 1 Km. De punto de buses ruta 19, calle a San Laureano, Tel. +503 7683-9689, E-mail cecortez11767@gmail.com
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaFamilias" class="hidden">
+      <div class="panel">
+        <h3>CONTEO DE FAMILIAS 2027 (NÚCLEO FAMILIAR / RESPONSABLES)</h3>
+        <div class="controls">
+          <select id="filtroGradoFamilias" onchange="renderizarFamilias()" style="flex:1;min-width:220px;">
+            <option value="">TODOS LOS GRADOS</option>
+          </select>
+          <button class="btn-sky" onclick="renderizarFamilias()">RECALCULAR</button>
+          <button class="btn-print" onclick="window.print()">IMPRIMIR</button>
+          <button class="btn-light" onclick="irMenu()">VOLVER AL MENÚ</button>
+        </div>
+        <div class="status-bar" id="msgFamilias"></div>
+        <div class="kpi-grid" id="resumenFamilias"></div>
+      </div>
+      <div id="contenedorFamilias"></div>
+    </div>
   </div>
 
   <script>
     const CLAVE_ACCESO = '2027';
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwgrKh_EpBCQmONaIx-rd90K3cx5AIsiUuiTLnNBZwuJvB_EUf8KPCzbHvAD6CIfMty/exec';
     const LOGO_URL = 'LOGUITO (1).png';
+    const FIRMA_SELLO_CANDIDATES = ['FIRMA Y SELLO.png', 'FIRMA Y SELLO.jpg', 'FIRMA_Y_SELLO.png', 'firma-y-sello.png'];
 
     let headersCSV = [];
     let alumnosData = [];
     let alumnoSeleccionadoIdx = -1;
     let tipoListadoActual = 'basico';
+    let ultimoAlumnoConstancia = { nie: 'N/A', grado: '' };
+    let alumnoConstanciaActual = null;
+    let hermanosConstanciaActual = [];
 
     const mayus = (v) => (v || '').toString().toUpperCase().trim();
     const normalizar = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const limpiarDoc = (v) => (v || '').toString().replace(/[^A-Z0-9]/gi, '').toUpperCase();
     const escapeHTML = (v) => (v || '').toString()
       .replace(/&/g, '&')
       .replace(/</g, '<')
       .replace(/>/g, '>')
       .replace(/"/g, '"');
+
+    function manejarErrorFirmaSello(img) {
+      const idx = Number(img.dataset.fallbackIdx || 0) + 1;
+      if (idx < FIRMA_SELLO_CANDIDATES.length) {
+        img.dataset.fallbackIdx = String(idx);
+        img.src = FIRMA_SELLO_CANDIDATES[idx];
+      } else {
+        img.onerror = null;
+        img.alt = 'FIRMA Y SELLO NO ENCONTRADOS (COLOQUE FIRMA Y SELLO.png EN LA CARPETA)';
+      }
+    }
 
     function normalizarGenero(val) {
       const g = normalizar(val).toUpperCase();
@@ -354,6 +578,8 @@
       document.getElementById('vistaBuscar').classList.add('hidden');
       document.getElementById('vistaCarnets').classList.add('hidden');
       document.getElementById('vistaListados').classList.add('hidden');
+      document.getElementById('vistaConstancias').classList.add('hidden');
+      document.getElementById('vistaFamilias').classList.add('hidden');
     }
 
     function irVista(vista) {
@@ -361,10 +587,20 @@
       document.getElementById('vistaBuscar').classList.toggle('hidden', vista !== 'buscar');
       document.getElementById('vistaCarnets').classList.toggle('hidden', vista !== 'carnets');
       document.getElementById('vistaListados').classList.toggle('hidden', vista !== 'listados');
+      document.getElementById('vistaConstancias').classList.toggle('hidden', vista !== 'constancias');
+      document.getElementById('vistaFamilias').classList.toggle('hidden', vista !== 'familias');
       if (vista === 'buscar') ejecutarBusqueda();
       if (vista === 'listados') {
         llenarSelectGrados();
         renderizarListado(tipoListadoActual);
+      }
+      if (vista === 'constancias') {
+        poblarDatalistConstancia();
+        actualizarConstancia();
+      }
+      if (vista === 'familias') {
+        llenarSelectGradosFamilias();
+        renderizarFamilias();
       }
     }
 
@@ -383,10 +619,15 @@
         alumnoSeleccionadoIdx = -1;
         document.getElementById('estadoBase').textContent = `BASE DE DATOS: ${alumnosData.length} ESTUDIANTES (NUBE)`;
         msg.textContent = `SINCRONIZADO: ${alumnosData.length} REGISTROS Y ${headersCSV.length} COLUMNAS.`;
+        poblarDatalistConstancia();
         if (!document.getElementById('vistaBuscar').classList.contains('hidden')) ejecutarBusqueda();
         if (!document.getElementById('vistaListados').classList.contains('hidden')) {
           llenarSelectGrados();
           renderizarListado(tipoListadoActual);
+        }
+        if (!document.getElementById('vistaFamilias').classList.contains('hidden')) {
+          llenarSelectGradosFamilias();
+          renderizarFamilias();
         }
       } catch (err) {
         msg.textContent = `ERROR AL SINCRONIZAR: ${err.message}`;
@@ -432,14 +673,36 @@
       const nombre = mayus(buscarCampo(d, ['1.3 NOMBRE ESTUDIANTE', 'NOMBRE'], ['nombre estudiante', 'estudiante', 'nombre'])) || 'N/A';
       const genero = normalizarGenero(buscarCampo(d, ['1.5 GÉNERO', '1.5 GENERO', 'GÉNERO'], ['genero', 'sexo'])) || 'N/A';
       const grado = mayus(buscarCampo(d, ['1.12 GRADO 2027', 'GRADO 2027'], ['grado 2027', '2027'])) || 'N/A';
-      const responsable = mayus(buscarCampo(d, ['6.1 NOMBRE RESPONSABLE', '6.2 NOMBRE RESPONSABLE', 'NOMBRE RESPONSABLE', 'RESPONSABLE'], ['nombre responsable', 'responsable'])) || 'N/A';
-      const dui = mayus(buscarCampo(d, ['6.9 DUI RESPONSABLE', 'DUI RESPONSABLE', 'DUI'], ['dui'])) || 'N/A';
+
+      const madre = mayus(buscarCampo(d, ['6.1 MADRE'], ['6.1 madre', 'madre'])) || 'N/A';
+      const duiMadre = mayus(buscarCampo(d, ['6.2 DUI MADRE'], ['6.2 dui madre', 'dui madre'])) || 'N/A';
+
+      const padre = mayus(buscarCampo(d, ['6.4 PADRE'], ['6.4 padre', 'padre'])) || 'N/A';
+      const duiPadre = mayus(buscarCampo(d, ['6.5 DUI PADRE'], ['6.5 dui padre', 'dui padre'])) || 'N/A';
+
+      const encargado = mayus(buscarCampo(d, ['6.7 RESPONSABLE', 'NOMBRE RESPONSABLE', 'RESPONSABLE', 'ENCARGADO'], ['6.7 responsable', 'responsable', 'encargado'])) || 'N/A';
+      const parentescoEncargado = mayus(buscarCampo(d, ['6.8 PARENT', 'PARENTESCO'], ['6.8 parent', 'parentesco'])) || '';
+      const duiEncargado = mayus(buscarCampo(d, ['6.9 DUI RESPONSABLE', 'DUI RESPONSABLE', 'DUI'], ['6.9 dui', 'dui responsable'])) || 'N/A';
+
+      const tieneHermanosCE = mayus(buscarCampo(d, ['4.8 TIENE HERMANOS EN CE'], ['tiene hermanos', '4.8'])) || 'NO';
+      const gradosHermanosRaw = mayus(buscarCampo(d, ['4.8.1 GRADOS HERMANOS'], ['grados hermanos', '4.8.1'])) || '';
+
       const rawFoto = buscarCampo(d, ['URL FOTO', 'FOTO', 'URL_FOTO'], ['url foto', 'foto', 'drive']);
       const driveId = extraerIdDrive(rawFoto);
       const fotoSrc = driveId ? `https://lh3.googleusercontent.com/d/${driveId}` : '';
       const rawFicha = buscarCampo(d, ['URL FICHA PDF', 'URL_FICHA_PDF', 'FICHA PDF'], ['ficha pdf', 'url ficha']);
       const urlFicha = normalizarUrlDrive(rawFicha);
-      return { nie, nombre, genero, grado, responsable, dui, driveId, fotoSrc, urlFicha };
+
+      return {
+        nie, nombre, genero, grado,
+        madre, duiMadre,
+        padre, duiPadre,
+        encargado, parentescoEncargado, duiEncargado,
+        tieneHermanosCE, gradosHermanosRaw,
+        responsable: encargado,
+        dui: duiEncargado,
+        driveId, fotoSrc, urlFicha
+      };
     }
 
     function prioridadGrado(gradoStr) {
@@ -535,6 +798,442 @@
           </div>
         `);
       });
+    }
+
+    /* FAMILIAS */
+    function esDocValido(val) {
+      const clean = limpiarDoc(val);
+      return clean && !['NA', 'N/A', 'NOAPLICA', 'SIN', 'PENDIENTE'].includes(clean);
+    }
+
+    function esParentescoNuclear(parentesco) {
+      const p = normalizar(parentesco).toUpperCase();
+      return ['MADRE', 'PADRE', 'MAMA', 'MAMÁ', 'PAPA', 'PAPÁ', 'ENCARGADO', 'RESPONSABLE'].includes(p);
+    }
+
+    function claveFamiliaAlumno(al) {
+      if (esDocValido(al.duiMadre)) {
+        return {
+          clave: `MADRE:${limpiarDoc(al.duiMadre)}`,
+          tipo: 'NÚCLEO (MADRE)',
+          responsable: al.madre !== 'N/A' ? al.madre : al.responsable,
+          dui: al.duiMadre,
+          externo: false
+        };
+      }
+      if (esDocValido(al.duiPadre)) {
+        return {
+          clave: `PADRE:${limpiarDoc(al.duiPadre)}`,
+          tipo: 'NÚCLEO (PADRE)',
+          responsable: al.padre !== 'N/A' ? al.padre : al.responsable,
+          dui: al.duiPadre,
+          externo: false
+        };
+      }
+      if (esDocValido(al.duiEncargado) && esParentescoNuclear(al.parentescoEncargado)) {
+        return {
+          clave: `RESP:${limpiarDoc(al.duiEncargado)}`,
+          tipo: `RESPONSABLE (${al.parentescoEncargado || 'N/A'})`,
+          responsable: al.responsable,
+          dui: al.duiEncargado,
+          externo: false
+        };
+      }
+      const etiquetaParent = al.parentescoEncargado || 'EXTERNO';
+      return {
+        clave: `EXT:${al.nie}|${limpiarDoc(al.duiEncargado) || normalizar(al.responsable)}`,
+        tipo: `NO NUCLEAR (${etiquetaParent})`,
+        responsable: al.responsable,
+        dui: al.duiEncargado,
+        externo: true
+      };
+    }
+
+    function llenarSelectGradosFamilias() {
+      const sel = document.getElementById('filtroGradoFamilias');
+      if (!sel) return;
+      const previo = sel.value;
+      const grados = [...new Set(alumnosData.map(d => obtenerDatosAlumno(d).grado))].sort(ordenarGrados);
+      sel.innerHTML = `<option value="">TODOS LOS GRADOS</option>` +
+        grados.map(g => `<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join('');
+      if (grados.includes(previo)) sel.value = previo;
+    }
+
+    function agruparFamilias(listaAlumnos) {
+      const mapa = new Map();
+      listaAlumnos.forEach(al => {
+        const meta = claveFamiliaAlumno(al);
+        if (!mapa.has(meta.clave)) {
+          mapa.set(meta.clave, {
+            clave: meta.clave,
+            tipo: meta.tipo,
+            externo: meta.externo,
+            responsable: meta.responsable || 'SIN RESPONSABLE',
+            dui: meta.dui || 'N/A',
+            hijos: []
+          });
+        }
+        mapa.get(meta.clave).hijos.push(al);
+      });
+
+      return Array.from(mapa.values()).sort((a, b) => {
+        if (b.hijos.length !== a.hijos.length) return b.hijos.length - a.hijos.length;
+        return a.responsable.localeCompare(b.responsable, 'es', { sensitivity: 'base' });
+      });
+    }
+
+    function renderizarFamilias() {
+      const msg = document.getElementById('msgFamilias');
+      const res = document.getElementById('resumenFamilias');
+      const cont = document.getElementById('contenedorFamilias');
+      res.innerHTML = '';
+      cont.innerHTML = '';
+
+      if (!alumnosData.length) {
+        msg.textContent = 'BASE SIN DATOS. PULSE ACTUALIZAR BASE (NUBE).';
+        return;
+      }
+
+      const gradoFiltro = document.getElementById('filtroGradoFamilias')?.value || '';
+      const todos = alumnosData.map(d => obtenerDatosAlumno(d));
+      let lista = todos;
+
+      if (gradoFiltro) {
+        const clavesGrado = new Set(
+          todos.filter(e => e.grado === gradoFiltro).map(e => claveFamiliaAlumno(e).clave)
+        );
+        lista = todos.filter(e => clavesGrado.has(claveFamiliaAlumno(e).clave));
+      }
+
+      const familias = agruparFamilias(lista);
+      const conHermanos = familias.filter(f => f.hijos.length >= 2).length;
+      const externos = familias.filter(f => f.externo).length;
+
+      msg.textContent = `TOTAL ESTIMADO: ${familias.length} GRUPO(S)/FAMILIA(S) PARA ${lista.length} ESTUDIANTE(S) (${externos} CON PARENTESCO NO NUCLEAR / A REVISAR).`;
+
+      res.innerHTML = `
+        <div class="kpi-card"><strong>${familias.length}</strong><small>FAMILIAS / GRUPOS</small></div>
+        <div class="kpi-card"><strong>${conHermanos}</strong><small>CON HERMANOS (2+ HIJOS)</small></div>
+        <div class="kpi-card"><strong>${externos}</strong><small>NO NUCLEAR / REVISAR</small></div>
+        <div class="kpi-card"><strong>${lista.length}</strong><small>ESTUDIANTES</small></div>
+      `;
+
+      const rows = familias.map((f, i) => {
+        const hijosTxt = f.hijos.map(h => {
+          const p = h.parentescoEncargado ? ` — <i>${escapeHTML(h.parentescoEncargado)}</i>` : '';
+          return `${escapeHTML(h.nombre)} (${escapeHTML(h.grado)})${p}`;
+        }).join('<br>');
+        return `<tr>
+          <td>${i + 1}</td>
+          <td>${escapeHTML(f.responsable)}<br><small style="color:#555;">${escapeHTML(f.tipo)}</small></td>
+          <td>${escapeHTML(f.dui)}</td>
+          <td><b>${f.hijos.length}</b></td>
+          <td>${hijosTxt}</td>
+        </tr>`;
+      }).join('');
+
+      cont.innerHTML = `
+        <div class="listado-bloque">
+          <div class="ficha-table-wrap">
+            <table class="listado-table">
+              <thead>
+                <tr>
+                  <th style="width:6%;">#</th>
+                  <th style="width:28%;">REFERENCIA / TIPO</th>
+                  <th style="width:14%;">DUI</th>
+                  <th style="width:8%;">HIJOS</th>
+                  <th style="width:44%;">ESTUDIANTES, GRADOS Y PARENTESCO</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* CONSTANCIAS */
+    function poblarDatalistConstancia() {
+      const dl = document.getElementById('listaAlumnosConstancia');
+      if (!dl || !alumnosData.length) return;
+      dl.innerHTML = alumnosData.slice(0, 500).map(d => {
+        const info = obtenerDatosAlumno(d);
+        return `<option value="${escapeHTML(info.nie)} — ${escapeHTML(info.nombre)}"></option>`;
+      }).join('');
+    }
+
+    function obtenerResponsablePorRol(info, rol) {
+      if (rol === 'MADRE') return { nombre: info.madre, dui: info.duiMadre };
+      if (rol === 'PADRE') return { nombre: info.padre, dui: info.duiPadre };
+      return { nombre: info.encargado, dui: info.duiEncargado };
+    }
+
+    function buscarHermanosEnBase(alumnoBase, rol) {
+      if (!alumnoBase || !alumnosData.length || rol === 'OTRA') return [alumnoBase].filter(Boolean);
+      const target = obtenerResponsablePorRol(alumnoBase, rol);
+      const targetDui = limpiarDoc(target.dui);
+      const targetNom = normalizar(target.nombre);
+
+      const todos = alumnosData.map(d => obtenerDatosAlumno(d));
+      const matches = todos.filter(item => {
+        const r = obtenerResponsablePorRol(item, rol);
+        const rDui = limpiarDoc(r.dui);
+        const rNom = normalizar(r.nombre);
+        const matchDui = targetDui && targetDui !== 'NA' && rDui === targetDui;
+        const matchNom = targetNom && targetNom !== 'n/a' && rNom === targetNom;
+        return matchDui || matchNom;
+      });
+
+      const mapa = new Map();
+      [alumnoBase, ...matches].forEach(item => {
+        if (!item) return;
+        const key = (item.nie && item.nie !== 'N/A') ? item.nie : `${item.nombre}|${item.grado}`;
+        if (!mapa.has(key)) mapa.set(key, item);
+      });
+      return Array.from(mapa.values());
+    }
+
+    function parsearGradosHermanos(raw) {
+      if (!raw) return [];
+      return raw.split(/[,;/|]+|\s+Y\s+/i).map(g => g.trim()).filter(Boolean);
+    }
+
+    function formatearListaHijos(lista) {
+      const textos = lista.map(h => `${h.nombre} (${h.grado})`);
+      if (textos.length <= 1) return textos[0] || '';
+      return `${textos.slice(0, -1).join(', ')} y ${textos[textos.length - 1]}`;
+    }
+
+    function renderizarSelectorHermanos() {
+      const wrap = document.getElementById('wrapHermanosConstancia');
+      const cont = document.getElementById('listaHermanosConstancia');
+      if (!wrap || !cont) return;
+
+      const tieneSi = alumnoConstanciaActual && ['SI', 'SÍ', 'TRUE', '1'].includes(alumnoConstanciaActual.tieneHermanosCE);
+      const gradosRef = alumnoConstanciaActual ? parsearGradosHermanos(alumnoConstanciaActual.gradosHermanosRaw) : [];
+      const gradosEncontrados = new Set((hermanosConstanciaActual || []).map(h => normalizar(h.grado)));
+      const gradosFaltantes = gradosRef.filter(g => !Array.from(gradosEncontrados).some(eg => eg.includes(normalizar(g)) || normalizar(g).includes(eg)));
+
+      if ((!hermanosConstanciaActual || hermanosConstanciaActual.length <= 1) && !tieneSi) {
+        wrap.classList.add('hidden');
+        cont.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+
+      const checksHTML = (hermanosConstanciaActual || []).map((h, i) => `
+        <label style="display:inline-flex; align-items:center; gap:6px; flex-direction:row; text-transform:none; cursor:pointer; background:#fff; padding:6px 10px; border:1px solid #cbd5e1; border-radius:5px;">
+          <input type="checkbox" class="chk-hermano" data-idx="${i}" checked onchange="aplicarHermanosSeleccionados()">
+          <span><strong>${escapeHTML(h.nombre)}</strong> (${escapeHTML(h.grado)})</span>
+        </label>
+      `).join('');
+
+      const avisoHTML = (tieneSi && gradosFaltantes.length)
+        ? `<div style="width:100%; margin-top:6px; padding:6px 10px; background:#fff7ed; border-left:3px solid #ea580c; color:#9a3412; font-size:0.78rem; text-transform:none;">
+             Base indica <strong>hermanos en CE</strong> en: <strong>${escapeHTML(gradosFaltantes.join(', '))}</strong> (revisa si falta vincular DUI/nombre en la hoja o edítalo en el campo de arriba).
+           </div>`
+        : '';
+
+      cont.innerHTML = checksHTML + avisoHTML;
+    }
+
+    function obtenerHermanosMarcados() {
+      const checks = Array.from(document.querySelectorAll('#listaHermanosConstancia .chk-hermano'));
+      if (!checks.length) return alumnoConstanciaActual ? [alumnoConstanciaActual] : [];
+      const elegidos = checks.filter(c => c.checked).map(c => hermanosConstanciaActual[Number(c.dataset.idx)]).filter(Boolean);
+      return elegidos.length ? elegidos : (alumnoConstanciaActual ? [alumnoConstanciaActual] : []);
+    }
+
+    function aplicarHermanosSeleccionados() {
+      const listaFinal = obtenerHermanosMarcados();
+      document.getElementById('cHijos').value = formatearListaHijos(listaFinal);
+      actualizarConstancia();
+    }
+
+    function toggleOtraPersona() {
+      const activa = document.getElementById('chkOtraPersona').checked;
+      document.getElementById('wrapOtraNombre').classList.toggle('hidden', !activa);
+      document.getElementById('wrapOtraDui').classList.toggle('hidden', !activa);
+      const sel = document.getElementById('cRolResponsable');
+      if (activa && sel.value !== 'OTRA') sel.value = 'OTRA';
+      if (!activa && sel.value === 'OTRA') {
+        sel.value = 'ENCARGADO';
+        aplicarRolResponsable();
+        return;
+      }
+      actualizarConstancia();
+    }
+
+    function aplicarRolResponsable() {
+      const rol = document.getElementById('cRolResponsable').value;
+      const chkOtra = document.getElementById('chkOtraPersona');
+      const inpNombre = document.getElementById('cResponsableBase');
+      const inpDui = document.getElementById('cDuiBase');
+
+      if (rol === 'OTRA') {
+        chkOtra.checked = true;
+        document.getElementById('wrapOtraNombre').classList.remove('hidden');
+        document.getElementById('wrapOtraDui').classList.remove('hidden');
+        document.getElementById('wrapHermanosConstancia').classList.add('hidden');
+        actualizarConstancia();
+        return;
+      }
+
+      chkOtra.checked = false;
+      document.getElementById('wrapOtraNombre').classList.add('hidden');
+      document.getElementById('wrapOtraDui').classList.add('hidden');
+
+      if (!alumnoConstanciaActual) {
+        actualizarConstancia();
+        return;
+      }
+
+      const resp = obtenerResponsablePorRol(alumnoConstanciaActual, rol);
+      inpNombre.value = resp.nombre;
+      inpDui.value = resp.dui;
+
+      hermanosConstanciaActual = buscarHermanosEnBase(alumnoConstanciaActual, rol);
+      renderizarSelectorHermanos();
+      document.getElementById('cHijos').value = formatearListaHijos(hermanosConstanciaActual);
+
+      document.getElementById('msgConstancia').textContent =
+        `CARGADO: ${alumnoConstanciaActual.nombre} | ${rol}: ${inpNombre.value} | DUI: ${inpDui.value} | HIJOS: ${hermanosConstanciaActual.length}`;
+      actualizarConstancia();
+    }
+
+    function formatearFechaLarga(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      return dt.toLocaleDateString('es-SV', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function formatearHora12(hhmm) {
+      if (!hhmm) return '';
+      const [h, min] = hhmm.split(':').map(Number);
+      const suf = h >= 12 ? 'p. m.' : 'a. m.';
+      const h12 = h % 12 || 12;
+      return `${h12}:${String(min || 0).padStart(2, '0')} ${suf}`;
+    }
+
+    function autocompletarDesdeBase() {
+      const msg = document.getElementById('msgConstancia');
+      const raw = document.getElementById('buscarConstanciaAlumno').value.trim();
+      const q = normalizar(raw.split('—')[0]).trim();
+      if (!alumnosData.length || !q) {
+        msg.textContent = 'ESCRIBA UN NIE O NOMBRE Y ASEGÚRESE DE TENER LA BASE CARGADA.';
+        return;
+      }
+      const hit = alumnosData.map(d => obtenerDatosAlumno(d)).find(info =>
+        normalizar(info.nie).includes(q) || normalizar(info.nombre).includes(q)
+      );
+      if (!hit) {
+        msg.textContent = 'NO SE ENCONTRÓ COINCIDENCIA EN LA BASE.';
+        return;
+      }
+      alumnoConstanciaActual = hit;
+      ultimoAlumnoConstancia = { nie: hit.nie, grado: hit.grado };
+      aplicarRolResponsable();
+    }
+
+    function actualizarConstancia() {
+      const fechaEm = document.getElementById('cFechaEmision').value;
+      const rol = document.getElementById('cRolResponsable').value;
+      const respBase = (document.getElementById('cResponsableBase').value || '__________________________').trim();
+      const duiBase = (document.getElementById('cDuiBase').value || 'N/A').trim();
+      const esOtra = document.getElementById('chkOtraPersona').checked || rol === 'OTRA';
+      const otraNombre = (document.getElementById('cOtraNombre').value || '__________________________').trim();
+      const otraDui = (document.getElementById('cOtraDui').value || 'N/A').trim();
+      const hijos = (document.getElementById('cHijos').value || '__________________________').trim();
+      const fechaAct = document.getElementById('cFechaActividad').value;
+      const hIniRaw = document.getElementById('cHoraInicio').value;
+      const hFinRaw = document.getElementById('cHoraFin').value;
+      const obs = (document.getElementById('cObservaciones').value || '').trim();
+
+      const marcados = obtenerHermanosMarcados();
+      const esPluralHijos = marcados.length > 1 || /,| y /i.test(hijos);
+      const etiquetaHijos = esPluralHijos ? 'sus hijos(as)' : 'su hijo(a)';
+
+      const personaTexto = esOtra
+        ? `<strong>${escapeHTML(otraNombre)}</strong> (DUI: <strong>${escapeHTML(otraDui)}</strong>), en sustitución del responsable registrado <strong>${escapeHTML(respBase)}</strong> (DUI: <strong>${escapeHTML(duiBase)}</strong>)`
+        : `<strong>${escapeHTML(respBase)}</strong> (DUI: <strong>${escapeHTML(duiBase)}</strong>)`;
+
+      const fechaEmStr = formatearFechaLarga(fechaEm);
+      const fechaActStr = fechaAct ? ` el <strong>${escapeHTML(formatearFechaLarga(fechaAct))}</strong>` : '';
+      const hIni = hIniRaw ? formatearHora12(hIniRaw) : '';
+      const hFin = hFinRaw ? formatearHora12(hFinRaw) : '';
+      const horarioTexto = (hIni || hFin)
+        ? ` de <strong>${escapeHTML(hIni || '____')}</strong> hasta las <strong>${escapeHTML(hFin || '____')}</strong>`
+        : '';
+
+      const [y, m, d] = (fechaEm || '').split('-');
+      const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      const mesNombre = m ? meses[Number(m) - 1] : '__________';
+      const diaTexto = d ? String(Number(d)) : '____';
+      const anioTexto = y || '______';
+
+      document.getElementById('outTituloQr').textContent = 'CONSTANCIA DE PERMANENCIA';
+      document.getElementById('outLugarFecha').textContent = fechaEmStr
+        ? `San José Cortez, ${fechaEmStr}`
+        : 'San José Cortez';
+      document.getElementById('outCuerpo').innerHTML = `
+        Por este medio se hace constar que ${personaTexto} ha sido convocado(a) para una actividad en el Centro Escolar de ${etiquetaHijos} <strong>${escapeHTML(hijos)}</strong>, la cual se desarrollará${fechaActStr}${horarioTexto}.<br><br>
+        Y para los usos que el(la) interesado(a) estime conveniente, se extiende la presente en Cantón San José Cortez, a los <strong>${escapeHTML(diaTexto)}</strong> días del mes de <strong>${escapeHTML(mesNombre)}</strong> del año <strong>${escapeHTML(anioTexto)}</strong>.
+      `;
+      document.getElementById('outObs').innerHTML = obs
+        ? `<strong>Observaciones:</strong> ${escapeHTML(obs)}`
+        : `<strong>Observaciones:</strong>`;
+
+      const quienAsiste = esOtra ? otraNombre : respBase;
+      const duiAsiste = esOtra ? otraDui : duiBase;
+      const niesLista = marcados.length
+        ? marcados.map(h => h.nie).filter(Boolean).join(',')
+        : ultimoAlumnoConstancia.nie;
+      const payloadQR = `PERMANENCIA|NIES:${niesLista}|ROL:${rol}|RESP:${quienAsiste}|DUI:${duiAsiste}|FECHA:${fechaEm || ''}`;
+      pintarQR(document.getElementById('constanciaQrContainer'), payloadQR, 'PERMANENCIA', 120);
+    }
+
+    async function descargarConstanciaPDF() {
+      const msg = document.getElementById('msgConstancia');
+      const btn = document.getElementById('btnPdfConstancia');
+      const wrap = document.getElementById('wrapConstanciaScroll');
+      const hoja = document.getElementById('hojaConstancia');
+      if (!hoja) return;
+      if (btn) btn.disabled = true;
+
+      const prevScrollLeft = wrap ? wrap.scrollLeft : 0;
+      const prevShadow = hoja.style.boxShadow;
+      if (wrap) wrap.scrollLeft = 0;
+      window.scrollTo(0, 0);
+      hoja.style.boxShadow = 'none';
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const canvas = await html2canvas(hoja, {
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#ffffff',
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: hoja.scrollWidth,
+          windowHeight: hoja.scrollHeight
+        });
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 215.9, 279.4);
+        const baseNom = (ultimoAlumnoConstancia.nie && ultimoAlumnoConstancia.nie !== 'N/A')
+          ? ultimoAlumnoConstancia.nie
+          : 'PERMANENCIA';
+        pdf.save(`CONSTANCIA_PERMANENCIA_${baseNom}.pdf`);
+        msg.textContent = 'CONSTANCIA DE PERMANENCIA DESCARGADA EN PDF.';
+      } catch (_) {
+        window.print();
+      } finally {
+        hoja.style.boxShadow = prevShadow;
+        if (wrap) wrap.scrollLeft = prevScrollLeft;
+        if (btn) btn.disabled = false;
+      }
     }
 
     function pintarQR(container, textoQR, fallbackLabel, px = 220) {
