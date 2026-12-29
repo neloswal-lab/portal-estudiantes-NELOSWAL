@@ -68,13 +68,21 @@
     .panel h3 { margin: 0 0 12px; color: #0d47a1; font-size: 1rem; }
     .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
     .controls:last-of-type { margin-bottom: 0; }
-    .controls input[type="text"], .controls input[type="number"], .controls input[type="search"], .controls input[type="date"], .controls input[type="time"], .controls select {
+    .controls input[type="text"], .controls input[type="number"], .controls input[type="search"], .controls input[type="date"], .controls select {
       padding: 10px 12px; border: 1px solid #bbb; border-radius: 5px; text-transform: uppercase; font-size: 0.9rem;
       min-width: 0; background: #fff;
     }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: bold; color: #333; }
-    .form-grid select { padding: 9px 11px; border: 1px solid #bbb; border-radius: 5px; text-transform: uppercase; font-size: 0.88rem; background: #fff; }
+    .form-grid input[type="text"], .form-grid input[type="date"], .form-grid select {
+      padding: 9px 11px; border: 1px solid #bbb; border-radius: 5px; text-transform: uppercase; font-size: 0.88rem; background: #fff;
+    }
+    .chips-hora { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .chip-hora {
+      padding: 4px 7px; font-size: 0.72rem; border-radius: 4px; background: #e3f2fd; color: #0d47a1;
+      border: 1px solid #90caf9; cursor: pointer; font-weight: bold;
+    }
+    .chip-hora:hover { background: #bbdefb; }
     .check-inline { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: bold; color: #0d47a1; cursor: pointer; }
     .check-inline input { width: auto; margin: 0; }
     button {
@@ -411,19 +419,19 @@
             </select>
           </label>
           <label>PADRE / MADRE / ENCARGADO (BASE)
-            <input type="text" id="cResponsableBase" readonly style="background:#f5f5f5;" placeholder="SE CARGA AUTOMÁTICO">
+            <input type="text" id="cResponsableBase" readonly style="background:#f5f5f5;" placeholder="">
           </label>
           <label>DUI RESPONSABLE (BASE)
-            <input type="text" id="cDuiBase" readonly style="background:#f5f5f5;" placeholder="SE CARGA AUTOMÁTICO">
+            <input type="text" id="cDuiBase" readonly style="background:#f5f5f5;" placeholder="">
           </label>
           <label id="wrapOtraNombre" class="hidden">NOMBRE DE OTRA PERSONA
-            <input type="text" id="cOtraNombre" placeholder="NOMBRE COMPLETO DE QUIEN ASISTE" oninput="actualizarConstancia()">
+            <input type="text" id="cOtraNombre" placeholder="NOMBRE COMPLETO" oninput="actualizarConstancia()">
           </label>
           <label id="wrapOtraDui" class="hidden">DUI DE OTRA PERSONA
             <input type="text" id="cOtraDui" placeholder="00000000-0" oninput="actualizarConstancia()">
           </label>
           <label>HIJO(A) / ESTUDIANTE(S)
-            <input type="text" id="cHijos" placeholder="SE CARGA AUTOMÁTICO" oninput="actualizarConstancia()">
+            <input type="text" id="cHijos" placeholder="" oninput="actualizarConstancia()">
           </label>
           <div id="wrapHermanosConstancia" class="hidden" style="grid-column:1 / -1; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px;">
             <div style="font-size:0.78rem; font-weight:bold; color:#0d47a1; margin-bottom:6px;">
@@ -434,14 +442,26 @@
           <label>FECHA DE ACTIVIDAD
             <input type="date" id="cFechaActividad" value="" oninput="actualizarConstancia()">
           </label>
-          <label>HORA INICIO
-            <input type="time" id="cHoraInicio" value="" oninput="actualizarConstancia()">
+          <label>HORA INICIO (EJ. 8:00 AM O 14:00)
+            <input type="text" id="cHoraInicio" value="" placeholder="8:00 AM" oninput="actualizarConstancia()">
+            <span class="chips-hora">
+              <button type="button" class="chip-hora" onclick="setHora('cHoraInicio','8:00 AM')">8:00 AM</button>
+              <button type="button" class="chip-hora" onclick="setHora('cHoraInicio','9:00 AM')">9:00 AM</button>
+              <button type="button" class="chip-hora" onclick="setHora('cHoraInicio','10:00 AM')">10:00 AM</button>
+              <button type="button" class="chip-hora" onclick="setHora('cHoraInicio','1:00 PM')">1:00 PM</button>
+            </span>
           </label>
-          <label>HORA FIN
-            <input type="time" id="cHoraFin" value="" oninput="actualizarConstancia()">
+          <label>HORA FIN (EJ. 10:30 AM O 16:00)
+            <input type="text" id="cHoraFin" value="" placeholder="10:30 AM" oninput="actualizarConstancia()">
+            <span class="chips-hora">
+              <button type="button" class="chip-hora" onclick="setHora('cHoraFin','10:00 AM')">10:00 AM</button>
+              <button type="button" class="chip-hora" onclick="setHora('cHoraFin','11:00 AM')">11:00 AM</button>
+              <button type="button" class="chip-hora" onclick="setHora('cHoraFin','12:00 PM')">12:00 PM</button>
+              <button type="button" class="chip-hora" onclick="setHora('cHoraFin','3:00 PM')">3:00 PM</button>
+            </span>
           </label>
           <label>OBSERVACIONES
-            <input type="text" id="cObservaciones" value="" placeholder="EN BLANCO" oninput="actualizarConstancia()">
+            <input type="text" id="cObservaciones" value="" placeholder="" oninput="actualizarConstancia()">
           </label>
         </div>
 
@@ -532,6 +552,13 @@
       .replace(/>/g, '>')
       .replace(/"/g, '"');
 
+    function setHora(inputId, valor) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.value = valor;
+      actualizarConstancia();
+    }
+
     function manejarErrorFirmaSello(img) {
       const idx = Number(img.dataset.fallbackIdx || 0) + 1;
       if (idx < FIRMA_SELLO_CANDIDATES.length) {
@@ -539,7 +566,7 @@
         img.src = FIRMA_SELLO_CANDIDATES[idx];
       } else {
         img.onerror = null;
-        img.alt = 'FIRMA Y SELLO NO ENCONTRADOS (COLOQUE FIRMA Y SELLO.png EN LA CARPETA)';
+        img.alt = 'FIRMA Y SELLO NO ENCONTRADOS';
       }
     }
 
@@ -1031,7 +1058,7 @@
 
       const avisoHTML = (tieneSi && gradosFaltantes.length)
         ? `<div style="width:100%; margin-top:6px; padding:6px 10px; background:#fff7ed; border-left:3px solid #ea580c; color:#9a3412; font-size:0.78rem; text-transform:none;">
-             Base indica <strong>hermanos en CE</strong> en: <strong>${escapeHTML(gradosFaltantes.join(', '))}</strong> (revisa si falta vincular DUI/nombre en la hoja o edítalo en el campo de arriba).
+             Base indica <strong>hermanos en CE</strong> en: <strong>${escapeHTML(gradosFaltantes.join(', '))}</strong>.
            </div>`
         : '';
 
@@ -1109,12 +1136,19 @@
       return dt.toLocaleDateString('es-SV', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
 
-    function formatearHora12(hhmm) {
-      if (!hhmm) return '';
-      const [h, min] = hhmm.split(':').map(Number);
+    function formatearHoraFlexible(raw) {
+      const s = (raw || '').toString().trim();
+      if (!s) return '';
+      const m = s.match(/^(\d{1,2})(?::(\d{1,2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?|am|pm)?$/i);
+      if (!m) return s;
+      let h = Number(m[1]);
+      const min = String(Number(m[2] || 0)).padStart(2, '0');
+      const amp = (m[3] || '').replace(/[^ap]/gi, '').toLowerCase();
+      if (amp === 'p' && h < 12) h += 12;
+      if (amp === 'a' && h === 12) h = 0;
       const suf = h >= 12 ? 'p. m.' : 'a. m.';
       const h12 = h % 12 || 12;
-      return `${h12}:${String(min || 0).padStart(2, '0')} ${suf}`;
+      return `${h12}:${min} ${suf}`;
     }
 
     function autocompletarDesdeBase() {
@@ -1147,8 +1181,8 @@
       const otraDui = (document.getElementById('cOtraDui').value || 'N/A').trim();
       const hijos = (document.getElementById('cHijos').value || '__________________________').trim();
       const fechaAct = document.getElementById('cFechaActividad').value;
-      const hIniRaw = document.getElementById('cHoraInicio').value;
-      const hFinRaw = document.getElementById('cHoraFin').value;
+      const hIni = formatearHoraFlexible(document.getElementById('cHoraInicio').value);
+      const hFin = formatearHoraFlexible(document.getElementById('cHoraFin').value);
       const obs = (document.getElementById('cObservaciones').value || '').trim();
 
       const marcados = obtenerHermanosMarcados();
@@ -1161,8 +1195,6 @@
 
       const fechaEmStr = formatearFechaLarga(fechaEm);
       const fechaActStr = fechaAct ? ` el <strong>${escapeHTML(formatearFechaLarga(fechaAct))}</strong>` : '';
-      const hIni = hIniRaw ? formatearHora12(hIniRaw) : '';
-      const hFin = hFinRaw ? formatearHora12(hFinRaw) : '';
       const horarioTexto = (hIni || hFin)
         ? ` de <strong>${escapeHTML(hIni || '____')}</strong> hasta las <strong>${escapeHTML(hFin || '____')}</strong>`
         : '';
