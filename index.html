@@ -108,12 +108,13 @@
     .btn-light:hover { background: #cfd8dc; }
     .status-bar { margin-top: 10px; font-weight: bold; color: #0d47a1; font-size: 0.86rem; word-break: break-word; }
 
-    .search-results { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .search-results { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
     .result-item {
       border: 1px solid #cfd8dc; border-radius: 6px; padding: 12px; cursor: pointer; background: #fafafa;
       transition: border-color 0.15s, background 0.15s;
     }
     .result-item:hover { border-color: #00695c; background: #e0f2f1; }
+    .result-item.activo { border-color: #ef6c00; background: #fff3e0; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
     .kpi-card { border: 1px solid #b3e5fc; background: #e1f5fe; border-radius: 8px; padding: 12px; text-align: center; }
@@ -393,13 +394,14 @@
       <div class="panel">
         <h3>CONSTANCIA DE PERMANENCIA</h3>
         <div class="controls">
-          <input type="search" id="buscarConstanciaAlumno" list="listaAlumnosConstancia" placeholder="BUSQUE ESTUDIANTE POR NIE O NOMBRE..." style="flex:1;min-width:240px;" onchange="autocompletarDesdeBase()">
-          <datalist id="listaAlumnosConstancia"></datalist>
-          <button class="btn-teal" onclick="autocompletarDesdeBase()">CARGAR ESTUDIANTE</button>
+          <input type="search" id="buscarConstanciaAlumno" placeholder="BUSQUE ESTUDIANTE POR NIE O NOMBRE..." style="flex:1;min-width:240px;" oninput="filtrarCoincidenciasConstancia()">
+          <button class="btn-teal" onclick="autocompletarDesdeBase()">BUSCAR / CARGAR</button>
+          <button class="btn-light" onclick="limpiarBusquedaConstancia()">LIMPIAR</button>
           <button class="btn-light" onclick="irMenu()">VOLVER AL MENÚ</button>
         </div>
+        <div class="search-results" id="resultadosConstancia"></div>
 
-        <div class="controls">
+        <div class="controls" style="margin-top:10px;">
           <label class="check-inline">
             <input type="checkbox" id="chkOtraPersona" onchange="toggleOtraPersona()">
             LLEGÓ OTRA PERSONA (NO ES EL RESPONSABLE REGISTRADO)
@@ -622,7 +624,7 @@
         renderizarListado(tipoListadoActual);
       }
       if (vista === 'constancias') {
-        poblarDatalistConstancia();
+        filtrarCoincidenciasConstancia();
         actualizarConstancia();
       }
       if (vista === 'familias') {
@@ -646,7 +648,7 @@
         alumnoSeleccionadoIdx = -1;
         document.getElementById('estadoBase').textContent = `BASE DE DATOS: ${alumnosData.length} ESTUDIANTES (NUBE)`;
         msg.textContent = `SINCRONIZADO: ${alumnosData.length} REGISTROS Y ${headersCSV.length} COLUMNAS.`;
-        poblarDatalistConstancia();
+        if (!document.getElementById('vistaConstancias').classList.contains('hidden')) filtrarCoincidenciasConstancia();
         if (!document.getElementById('vistaBuscar').classList.contains('hidden')) ejecutarBusqueda();
         if (!document.getElementById('vistaListados').classList.contains('hidden')) {
           llenarSelectGrados();
@@ -980,13 +982,48 @@
     }
 
     /* CONSTANCIAS */
-    function poblarDatalistConstancia() {
-      const dl = document.getElementById('listaAlumnosConstancia');
-      if (!dl || !alumnosData.length) return;
-      dl.innerHTML = alumnosData.slice(0, 500).map(d => {
-        const info = obtenerDatosAlumno(d);
-        return `<option value="${escapeHTML(info.nie)} — ${escapeHTML(info.nombre)}"></option>`;
-      }).join('');
+    function filtrarCoincidenciasConstancia() {
+      const cont = document.getElementById('resultadosConstancia');
+      const msg = document.getElementById('msgConstancia');
+      if (!cont) return;
+      cont.innerHTML = '';
+
+      if (!alumnosData.length) return;
+      const q = normalizar(document.getElementById('buscarConstanciaAlumno').value).trim();
+      if (!q) return;
+
+      const matches = alumnosData
+        .map(d => obtenerDatosAlumno(d))
+        .filter(info => normalizar(info.nie).includes(q) || normalizar(info.nombre).includes(q));
+
+      if (!matches.length) {
+        if (msg) msg.textContent = 'SIN COINCIDENCIAS PARA ESA BÚSQUEDA.';
+        return;
+      }
+
+      if (msg) msg.textContent = `COINCIDENCIAS: ${matches.length} (TOQUE UNA PARA CARGAR)`;
+      matches.slice(0, 12).forEach(info => {
+        const div = document.createElement('div');
+        const esAct = alumnoConstanciaActual && alumnoConstanciaActual.nie === info.nie && alumnoConstanciaActual.nombre === info.nombre;
+        div.className = `result-item${esAct ? ' activo' : ''}`;
+        div.innerHTML = `<strong>${escapeHTML(info.nombre)}</strong><br><small>NIE: ${escapeHTML(info.nie)} | ${escapeHTML(info.grado)}</small>`;
+        div.onclick = () => seleccionarAlumnoConstancia(info, true);
+        cont.appendChild(div);
+      });
+    }
+
+    function seleccionarAlumnoConstancia(info, ocultarLista = false) {
+      alumnoConstanciaActual = info;
+      ultimoAlumnoConstancia = { nie: info.nie, grado: info.grado };
+      document.getElementById('buscarConstanciaAlumno').value = `${info.nie} — ${info.nombre}`;
+      if (ocultarLista) document.getElementById('resultadosConstancia').innerHTML = '';
+      aplicarRolResponsable();
+    }
+
+    function limpiarBusquedaConstancia() {
+      document.getElementById('buscarConstanciaAlumno').value = '';
+      document.getElementById('resultadosConstancia').innerHTML = '';
+      document.getElementById('msgConstancia').textContent = '';
     }
 
     function obtenerResponsablePorRol(info, rol) {
@@ -1159,16 +1196,19 @@
         msg.textContent = 'ESCRIBA UN NIE O NOMBRE Y ASEGÚRESE DE TENER LA BASE CARGADA.';
         return;
       }
-      const hit = alumnosData.map(d => obtenerDatosAlumno(d)).find(info =>
+      const matches = alumnosData.map(d => obtenerDatosAlumno(d)).filter(info =>
         normalizar(info.nie).includes(q) || normalizar(info.nombre).includes(q)
       );
-      if (!hit) {
+      if (!matches.length) {
         msg.textContent = 'NO SE ENCONTRÓ COINCIDENCIA EN LA BASE.';
         return;
       }
-      alumnoConstanciaActual = hit;
-      ultimoAlumnoConstancia = { nie: hit.nie, grado: hit.grado };
-      aplicarRolResponsable();
+      if (matches.length === 1) {
+        seleccionarAlumnoConstancia(matches[0], true);
+      } else {
+        filtrarCoincidenciasConstancia();
+        msg.textContent = `SE ENCONTRARON ${matches.length} COINCIDENCIAS. TOQUE UNA PARA CARGAR.`;
+      }
     }
 
     function actualizarConstancia() {
